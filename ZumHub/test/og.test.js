@@ -74,7 +74,11 @@ test('routes: / and /home use the function, the static file stays reachable', ()
     const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
     for (const src of ['/', '/home', '/home/']) assert.ok(cfg.rewrites.some(r => r.source === src && r.destination === '/api/page'), src);
     assert.ok(!cfg.rewrites.some(r => r.source === '/home/index.html'));
-    assert.ok(cfg.functions['api/page.js'].includeFiles.includes('home/index.html'));
+    // Vercel's schema only accepts a single glob string for includeFiles.
+    const include = cfg.functions['api/page.js'].includeFiles;
+    assert.equal(typeof include, 'string');
+    assert.match(include, /\bhome\b/);
+    assert.match(include, /\bassets\b/);
     for (const src of ['/', '/home', '/home/']) {
         assert.ok(cfg.headers.some(h => h.source === src && h.headers.some(x => x.key === 'Content-Security-Policy')), `csp ${src}`);
     }

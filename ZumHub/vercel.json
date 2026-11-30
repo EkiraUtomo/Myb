@@ -205,15 +205,7 @@
   ],
   "functions": {
     "api/page.js": {
-      "includeFiles": [
-        "home/index.html",
-        "assets/ui.css",
-        "assets/fonts.css",
-        "assets/home.css",
-        "assets/home.js",
-        "assets/den.js",
-        "assets/boot.js"
-      ]
+      "includeFiles": "{home,assets}/**"
     }
   }
 }
