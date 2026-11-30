@@ -4,6 +4,8 @@
     var $ = function (id) { return document.getElementById(id); };
     var root = document.documentElement;
     var body = document.body;
+    // Display faces bundled in /assets/fonts.css — the admin picks from these.
+    var DISPLAY_FONTS = ['Syne', 'Space Grotesk', 'Orbitron'];
     var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     var store = {
@@ -529,18 +531,11 @@
             if (t[k]) root.style.setProperty(map[k], t[k]); else root.style.removeProperty(map[k]);
         });
         cfg.accent = hexToRgb(t.accentColor);
-        var f = t.fontDisplay;
-        if (f && f !== 'Syne') {
-            if (!$('zh-font')) {
-                var l = document.createElement('link');
-                l.id = 'zh-font'; l.rel = 'stylesheet';
-                l.href = 'https://fonts.googleapis.com/css2?family=' + encodeURIComponent(f).replace(/%20/g, '+') + ':wght@600;700;800&display=swap';
-                document.head.appendChild(l);
-            }
-            root.style.setProperty('--display', "'" + f + "',system-ui,sans-serif");
-        } else {
-            root.style.removeProperty('--display');
-        }
+        // Every display face the admin can pick is self-hosted in /assets/fonts.css,
+        // so switching only needs the custom property (no remote stylesheet).
+        var f = DISPLAY_FONTS.indexOf(t.fontDisplay) >= 0 ? t.fontDisplay : 'Syne';
+        if (f !== 'Syne') root.style.setProperty('--display', "'" + f + "',system-ui,sans-serif");
+        else root.style.removeProperty('--display');
     }
 
     /* music */
