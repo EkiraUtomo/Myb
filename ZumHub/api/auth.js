@@ -1,5 +1,5 @@
 const { adminSecretOk, makeToken, validSession, sessionCookie, clearCookie } = require('./_auth');
-const { checkLogin } = require('./_ratelimit');
+const { checkLoginShared } = require('./_ratelimit');
 
 module.exports = async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
@@ -18,7 +18,9 @@ module.exports = async (req, res) => {
         return res.status(200).json({ ok: true });
     }
 
-    const rl = checkLogin(req);
+    // Shared across instances when Upstash/Vercel KV is configured; the
+    // in-memory window is only a fallback on instances without KV.
+    const rl = await checkLoginShared(req);
     if (!rl.allowed) {
         res.setHeader('Retry-After', String(rl.resetIn));
         return res.status(429).json({ error: `Too many attempts — try again in ${rl.resetIn}s` });

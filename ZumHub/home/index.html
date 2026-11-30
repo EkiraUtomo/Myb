@@ -31,12 +31,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="/assets/boot.js"></script>
+<link rel="stylesheet" href="/assets/ui.css">
 <link rel="stylesheet" href="/assets/home.css">
 </head>
 <body>
-<div id="intro" aria-hidden="true"><div class="intro-mark"><svg viewBox="0 0 32 32"><path d="M10 8h5.5a8 8 0 0 1 0 16H10z"/></svg><span id="intro-name">DoggoJr</span></div><i class="intro-bar"></i></div>
 <a class="skip" href="#main">Skip to content</a>
 <canvas id="bgc" aria-hidden="true"></canvas>
+<div class="grid-bg" aria-hidden="true"></div>
 <div class="orb-field" aria-hidden="true">
     <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div><div class="orb orb-4"></div><div class="orb orb-5"></div>
 </div>
@@ -63,7 +64,7 @@
 
 <div class="wrap">
 <nav class="top" aria-label="Primary">
-    <a class="nav-logo" href="#home" aria-label="DoggoJr, back to top"><span class="nav-dot" aria-hidden="true"></span><span id="nav-name">Doggo<em>Jr</em></span></a>
+    <a class="nav-logo" href="#home" aria-label="DoggoJr, back to top"><span class="nav-dot" aria-hidden="true"></span><span id="nav-name"><!--z:nav-name-->Doggo<em>Jr</em><!--/z:nav-name--></span></a>
     <div class="nav-right" id="nav-right">
         <span class="nav-status" id="nav-status" aria-hidden="true">scripting</span>
         <a class="nav-link" href="#projects" id="navlink-projects" hidden>projects</a>
@@ -77,47 +78,50 @@
 
 <main id="main">
 <section class="hero" id="home">
+    <div class="hero-word" aria-hidden="true">ZUMHUB</div>
     <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-rule" aria-hidden="true"></div>
     <div class="hero-grid" id="hero-grid">
-        <div>
-            <div class="tag rise-in d1" id="hero-tag">Roblox Scripter</div>
-            <h1 class="rise-in d2" id="hero-name">Doggo<em>Jr</em></h1>
+        <div class="hero-copy">
+            <div class="tag rise-in d1" id="hero-tag"><!--z:tag-->Roblox Scripter<!--/z:tag--></div>
+            <h1 class="rise-in d2" id="hero-name"><!--z:name-->Doggo<em>Jr</em><!--/z:name--></h1>
             <div class="win rise-in d3" id="win" aria-label="Short intro lines">
-                <div class="win-bar"><i></i><i></i><i></i><span id="win-file">zumhub.lua</span></div>
+                <div class="win-bar"><i></i><i></i><i></i><span id="win-file"><!--z:win-file-->zumhub.lua<!--/z:win-file--></span></div>
                 <div class="win-body">
                     <div class="ln-row"><b>1</b><span><u class="k">local</u> me <u class="o">=</u> <u class="o">{}</u></span></div>
-                    <div class="ln-row"><b>2</b><span>me.<u class="f">name</u> <u class="o">=</u> <u class="s" id="win-name">"DoggoJr"</u></span></div>
+                    <div class="ln-row"><b>2</b><span>me.<u class="f">name</u> <u class="o">=</u> <u class="s" id="win-name"><!--z:win-name-->"DoggoJr"<!--/z:win-name--></u></span></div>
                     <div class="ln-row"><b>3</b><span>me.<u class="f">stack</u> <u class="o">=</u> <u class="o">{</u> <u class="s">"Luau"</u><u class="o">,</u> <u class="s">"tools"</u> <u class="o">}</u></span></div>
                     <div class="ln-row hot" id="hero-tw"><b>4</b><span class="c"><span id="tw-t"></span><span class="tw-cur" aria-hidden="true"></span></span></div>
                     <div class="ln-row"><b>5</b><span><u class="k">return</u> me</span></div>
                 </div>
             </div>
-            <p class="bio rise-in d4" id="hero-bio">Around 3 to 4 years building scripts, tools and whatever sounds fun to make. Known as DoggoJ on some platforms. Everything I work on lives here.</p>
-            <div class="stats rise-in d5" id="hero-stats">
+            <p class="bio rise-in d4" id="hero-bio"><!--z:bio-->Around 3 to 4 years building scripts, tools and whatever sounds fun to make. Known as DoggoJ on some platforms. Everything I work on lives here.<!--/z:bio--></p>
+            <div class="stats rise-in d5" id="hero-stats"><!--z:stats--><div class="st"><div class="st-n">3+</div><div class="st-l">years</div></div><div class="st"><div class="st-n">Luau</div><div class="st-l">language</div></div><div class="st"><div class="st-n">active</div><div class="st-l">status</div></div><!--/z:stats--></div>
+            <div class="btns rise-in d6" id="hero-btns"><!--z:buttons--><!--/z:buttons--></div>
+            <div class="hero-foot rise-in d7" aria-hidden="true">
+                <span class="hero-foot-a">EST. 2022</span>
+                <span class="hero-foot-b">LUAU / TOOLS / WEB</span>
             </div>
-            <div class="btns rise-in d6" id="hero-btns"></div>
         </div>
         <div class="hero-right rise-in d3" id="hero-right">
+            <div class="stickers" aria-hidden="true">
+                <span class="sticker sticker-b">ZH//01</span>
+            </div>
             <div class="idcard" id="idcard">
                 <i class="idc-sheen" aria-hidden="true"></i>
-                <div class="idc-banner" aria-hidden="true"></div>
-                <div class="idc-hole" aria-hidden="true"></div>
-                <div class="idc-top"><span id="idc-tl">ZumHub</span><span id="idc-tr">Founder</span></div>
+                <div class="idc-top"><span id="idc-tl"><!--z:idc-tl-->ZumHub<!--/z:idc-tl--></span><span id="idc-tr"><!--z:idc-tr-->Founder<!--/z:idc-tr--></span></div>
                 <div class="ava-wrap">
                     <div class="ava-glow" id="ava-glow" aria-hidden="true"></div>
                     <div class="ava-ring" id="ava-ring" aria-hidden="true">
-                        <svg viewBox="0 0 220 220" fill="none"><circle cx="110" cy="110" r="106" stroke="url(#rg)" stroke-width="1.5" stroke-dasharray="6 5" stroke-linecap="round"/><defs><linearGradient id="rg" x1="0" y1="0" x2="220" y2="220" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#7c5cbf"/><stop offset="50%" stop-color="#a07ee0" stop-opacity="0.3"/><stop offset="100%" stop-color="#7c5cbf" stop-opacity="0"/></linearGradient></defs></svg>
-                    </div>
-                    <div class="ava-ring2" aria-hidden="true">
-                        <svg viewBox="0 0 244 244" fill="none"><circle cx="122" cy="122" r="118" stroke="url(#rg2)" stroke-width="0.8" stroke-dasharray="3 10" stroke-linecap="round"/><defs><linearGradient id="rg2" x1="244" y1="0" x2="0" y2="244" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#a07ee0" stop-opacity="0.5"/><stop offset="60%" stop-color="#a07ee0" stop-opacity="0.1"/><stop offset="100%" stop-color="#a07ee0" stop-opacity="0"/></linearGradient></defs></svg>
+                        <svg viewBox="0 0 220 220" fill="none"><circle cx="110" cy="110" r="106" stroke="url(#rg)" stroke-width="1.5" stroke-dasharray="6 5" stroke-linecap="round"/><defs><linearGradient id="rg" x1="0" y1="0" x2="220" y2="220" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#7c5cbf"/><stop offset="50%" stop-color="#ff4d9d" stop-opacity="0.5"/><stop offset="100%" stop-color="#7c5cbf" stop-opacity="0"/></linearGradient></defs></svg>
                     </div>
                     <img class="ava-img" id="ava" src="/assets/ava.png" width="168" height="168" alt="DoggoJr avatar" fetchpriority="high">
                 </div>
-                <div class="idc-name" id="idc-name">DoggoJr</div>
-                <div class="idc-handle" id="idc-handle">aka DoggoJ</div>
-                <dl class="idc-rows" id="idc-rows"></dl>
+                <div class="idc-name" id="idc-name"><!--z:idc-name-->DoggoJr<!--/z:idc-name--></div>
+                <div class="idc-handle" id="idc-handle"><!--z:idc-handle-->aka DoggoJ<!--/z:idc-handle--></div>
+                <dl class="idc-rows" id="idc-rows"><!--z:idc-rows--><div><dt>role</dt><dd>Roblox scripter</dd></div><div><dt>runs</dt><dd>ZumHub</dd></div><div><dt>style</dt><dd>scripter, not a coder</dd></div><!--/z:idc-rows--></dl>
                 <div class="idc-bar" id="idc-bar" aria-hidden="true"></div>
-                <div class="idc-foot"><span class="dot"></span>online<span class="idc-mark" id="idc-mark">DJ // ZH</span></div>
+                <div class="idc-foot"><span class="dot"></span>online<span class="idc-mark" id="idc-mark"><!--z:idc-mark-->DJ // ZH<!--/z:idc-mark--></span></div>
             </div>
         </div>
     </div>
@@ -127,14 +131,13 @@
 <div class="marquee" id="marquee" aria-hidden="true"><div class="mq-track" id="mq-track"></div></div>
 
 <section class="section" id="projects" hidden>
-    <div class="sec-head"><span class="sec-idx"></span><h2 class="sec-title" id="sec-title-projects">Projects</h2><div class="sec-line"></div></div>
-    <div class="projects" id="projects-grid"></div>
+    <div class="sec-head"><span class="sec-idx"></span><h2 class="sec-title" id="sec-title-projects"><!--z:sec-projects-->Projects<!--/z:sec-projects--></h2><div class="sec-line"></div></div>
+    <div class="projects" id="projects-grid"><!--z:projects--><!--/z:projects--></div>
 </section>
 
 <section class="section" id="links">
-    <div class="sec-head"><span class="sec-idx"></span><h2 class="sec-title" id="sec-title-links">Find me</h2><div class="sec-line"></div></div>
-    <div class="cards" id="cards">
-    </div>
+    <div class="sec-head"><span class="sec-idx"></span><h2 class="sec-title" id="sec-title-links"><!--z:sec-links-->Find me<!--/z:sec-links--></h2><div class="sec-line"></div></div>
+    <div class="cards style-bento" id="cards"><!--z:cards--><!--/z:cards--></div>
     <div class="embed-box reveal" id="embed-box">
         <div class="sec-head"><h2 class="sec-title sm">Rscripts profile</h2><div class="sec-line"></div></div>
         <a class="embed-card" id="embed-link" href="https://rscripts.net/user/ZumHub" target="_blank" rel="noopener noreferrer">
@@ -144,17 +147,17 @@
 </section>
 </main>
 
-<div class="foot-mark" id="foot-mark" aria-hidden="true">DOGGOJR</div>
+<div class="foot-mark" id="foot-mark" aria-hidden="true"><!--z:foot-mark-->DOGGOJR<!--/z:foot-mark--></div>
 <footer>
-    <span id="footer-left">DoggoJr — ZumHub</span>
+    <span id="footer-left"><!--z:footer-left-->DoggoJr — ZumHub<!--/z:footer-left--></span>
     <div class="footer-right">
         <span id="footer-clock"></span>
-        <button type="button" id="footer-secret">built by hand</button>
+        <button type="button" id="footer-secret"><!--z:footer-right-->built by hand<!--/z:footer-right--></button>
     </div>
 </footer>
 </div>
 
-<a id="to-top" href="#home" aria-label="Back to top"><svg viewBox="0 0 44 44"><circle class="ring-bg" cx="22" cy="22" r="19"/><circle class="ring" id="to-top-ring" cx="22" cy="22" r="19"/><path d="M15 25l7-7 7 7"/></svg></a>
+<a id="to-top" href="#home" aria-label="Back to top"><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="ring-bg" cx="22" cy="22" r="19"/><circle class="ring" id="to-top-ring" cx="22" cy="22" r="19"/><path d="M15 25l7-7 7 7"/></svg></a>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <div class="egg-overlay" id="egg-overlay" aria-hidden="true"></div>
@@ -225,7 +228,9 @@
     <div class="cmdk-foot"><span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span><span><kbd>&crarr;</kbd> open</span><span><kbd>Ctrl</kbd><kbd>K</kbd> palette</span></div>
 </div>
 
-<noscript><p style="position:relative;z-index:2;text-align:center;padding:1rem;color:#b3abd4">Enable JavaScript to see the full page.</p></noscript>
+<template id="zh-settings"><!--z:settings-->{}<!--/z:settings--></template>
+
+<noscript><p class="noscript">Enable JavaScript for the interactive bits. The content above is server-rendered.</p></noscript>
 <script src="/assets/home.js" defer></script>
 <script src="/assets/den.js" defer></script>
 </body>

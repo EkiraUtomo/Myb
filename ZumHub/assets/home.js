@@ -664,7 +664,13 @@
     }
     var cached = null;
     try { cached = JSON.parse(store.get(CACHE_KEY) || 'null'); } catch (e) { cached = null; }
-    paint(cached && cached.v === 5 ? cached : FALLBACK);
+    var server = null;
+    try {
+        var seed = $('zh-settings');
+        var seedText = seed ? (seed.content ? seed.content.textContent : seed.textContent) : '';
+        if (seedText) server = JSON.parse(seedText);
+    } catch (e) { server = null; }
+    paint(server && server.v === 5 ? server : (cached && cached.v === 5 ? cached : FALLBACK));
     fetch('/api/settings', { cache: 'no-store' })
         .then(function (r) { return r.json(); })
         .then(function (d) {

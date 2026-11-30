@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <title>ZumHub</title>
-    <style>body{background:#06060f;margin:0;}</style>
+    <meta name="robots" content="noindex">
+    <style>html,body{background:#05040c;margin:0;min-height:100%;}</style>
     <script>
-        sessionStorage.setItem('redirect', window.location.href);
-        window.location.replace('/home/index.html');
+        try { sessionStorage.setItem('redirect', window.location.href); } catch (e) {}
+        window.location.replace('/home');
     </script>
 </head>
 <body></body>
